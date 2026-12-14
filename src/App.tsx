@@ -1,34 +1,29 @@
-import Navbar from './components/Navbar'
-import HeroSection from './components/HeroSection'
-import TechnicalSkills from './components/TechSkills'
-import Projects from './components/Projects'
-import Footer from './components/Footer'
-import ContactModel from './components/ContactModel'
+import { useCallback, useState } from "react";
+import { MotionConfig } from "framer-motion";
+import Navbar from "./components/Navbar";
+import Hero from "./components/Hero";
+import Experience from "./components/Experience";
+import Projects from "./components/Projects";
+import Skills from "./components/Skills";
+import Contact from "./components/Contact";
+import ContactModal from "./components/ContactModal";
 
-import { useAppContext } from './context/useAppContext'
-import clsx from 'clsx'
-import { useState } from 'react'
-import Experience from './components/experience'
-function App() {
-  const {theme} = useAppContext()
-  const [isContactModalOpen, setIsContactModalOpen] = useState(false);
+export default function App() {
+  const [contactOpen, setContactOpen] = useState(false);
+  const openContact = useCallback(() => setContactOpen(true), []);
+  const closeContact = useCallback(() => setContactOpen(false), []);
 
   return (
-    <div className={
-      clsx(
-        "p-0  m-0",
-        theme === "dark" ? "bg-[#161513]" : "bg-white"
-      )
-    }>
+    <MotionConfig reducedMotion="user">
       <Navbar />
-      <HeroSection onContactClick={() => setIsContactModalOpen(true)} />
-      <TechnicalSkills />
-      <Projects />
-      <Experience />
-      <Footer />
-      <ContactModel isOpen={isContactModalOpen} onClose={() => setIsContactModalOpen(false)} />
-    </div>
-  )
+      <main>
+        <Hero onContactClick={openContact} />
+        <Experience />
+        <Projects />
+        <Skills />
+        <Contact onContactClick={openContact} />
+      </main>
+      <ContactModal isOpen={contactOpen} onClose={closeContact} />
+    </MotionConfig>
+  );
 }
-
-export default App
