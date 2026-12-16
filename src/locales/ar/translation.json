@@ -1,99 +1,146 @@
 {
-  "welcome": "أهلا وسهلا",
-  "toggle_theme": "تبديل السمة",
-  "toggle_language": "تبديل اللغة",
-  "home": "الصفحة الرئيسية",
-  "about": "حول",
-  "contact": "اتصل بنا",
-  "experience": "الخبرة",
-  "projects": "المشاريع",
-  "short_description": "أحب تطوير ",
-  "long_description": "مطور برمجيات في Iraq Cell أبني أنظمة خلفية وواجهات برمجية وتطبيقات متكاملة باستخدام Go و Laravel و React و Flutter. الأول على دفعتي في هندسة البرمجيات بجامعة بابل، وشغوف ببناء برامج موثوقة تحل مشكلات حقيقية.",
-  "contact_me": "اتصل بي",
-  "download_resume": "تحميل السيرة الذاتية",
+  "nav": {
+    "experience": "الخبرة",
+    "projects": "المشاريع",
+    "skills": "المهارات",
+    "contact": "تواصل",
+    "toggle_theme": "تبديل السمة",
+    "toggle_language": "Switch to English",
+    "language_short": "EN",
+    "open_menu": "فتح القائمة",
+    "close_menu": "إغلاق القائمة",
+    "home": "الرئيسية"
+  },
+
+  "hero": {
+    "role": "مطور برمجيات في Iraq Cell",
+    "name": "محمد باقر",
+    "tagline": "أبني أنظمة خلفية موثوقة، والتطبيقات التي تعمل فوقها.",
+    "intro": "أعمل غالباً بلغة Go وإطار Laravel، مع React و Flutter للواجهات. أعمل حالياً على بنية المصادقة وسجلات التدقيق لمنصة مراسلات حكومية. الأول على دفعتي في هندسة البرمجيات بجامعة بابل.",
+    "contact": "تواصل معي",
+    "cv": "تحميل السيرة الذاتية",
+    "now_title": "الآن",
+    "now": [
+      { "label": "أعمل على", "value": "بنية المصادقة والتدقيق لمنصة E-Book في Iraq Cell" },
+      { "label": "أبني", "value": "ClinicManager IQ: نظام لإدارة العيادات يعمل دون اتصال" },
+      { "label": "التعليم", "value": "بكالوريوس هندسة البرمجيات، جامعة بابل (الأول على الدفعة)" }
+    ],
+    "photo_alt": "صورة محمد باقر"
+  },
+
+  "experience": {
+    "eyebrow": "01",
+    "title": "الخبرة",
+    "subtitle": "الأماكن التي أطوّر فيها البرمجيات.",
+    "items": [
+      {
+        "role": "مطور برمجيات",
+        "org": "Iraq Cell",
+        "date": "آب 2026 – الآن",
+        "summary": "منصة E-Book للمراسلات الرسمية لصالح جهة حكومية.",
+        "points": [
+          "بنيت ebook-auth، خدمة مصادقة مستقلة بلغة Go تصدر رموز JWT بخوارزمية RS256 مع تدوير المفاتيح عبر JWKS والتجديد والإلغاء.",
+          "نقلت واجهة Laravel البرمجية لتعتمد على ebook-auth كمرجع وحيد لكلمات المرور.",
+          "صممت ونفذت Letter Operations: سجل تدقيق للإضافة فقط تفرضه قاعدة البيانات يغطي 20 نوعاً من العمليات، مع استعادة المحذوفات وعرض السجل بحسب موقع كل مستخدم في الهيكل التنظيمي.",
+          "رفعت تغطية اختبارات المصادقة من 3 إلى 26 اختباراً باستخدام محاكاة لخدمة المصادقة على مستوى HTTP، فصارت الاختبارات تعمل دون خدمات خارجية وفي ثلث الوقت."
+        ]
+      },
+      {
+        "role": "مطور برمجيات متدرب",
+        "org": "قسم تكنولوجيا المعلومات، إدارة مدينة السماوة",
+        "date": "تموز 2025 – تشرين الثاني 2025",
+        "summary": "أدوات داخلية لإدارة المدينة.",
+        "points": [
+          "بدأت بمهام إدخال البيانات، ثم طورت نظام موارد بشرية لسطح المكتب حل محل ملفات Excel القديمة لسجلات الموظفين.",
+          "نفذت تخزين المستندات والتحكم بالصلاحيات حسب الدور ومصادقة JWT وسجل تدقيق كامل والنسخ الاحتياطي."
+        ]
+      }
+    ]
+  },
+
+  "projects": {
+    "eyebrow": "02",
+    "title": "المشاريع",
+    "subtitle": "أعمال مختارة، من أنظمة في بيئة الإنتاج إلى مشاريع جامعية.",
+    "featured": "مميز",
+    "more": "مشاريع أخرى",
+    "in_progress": "قيد التطوير",
+    "code": "الكود",
+    "items": {
+      "clinic": {
+        "title": "ClinicManager IQ",
+        "description": "نظام متعدد المستأجرين يعمل دون اتصال أولاً، يحل محل الجدولة الورقية وسجلات المرضى في العيادات الخاصة في العراق، مع محرك مواعيد قائم على الفجوات الزمنية وكشف التعارض على مستوى قاعدة البيانات، وتطبيق Flutter يتزامن عبر طابور SQLite محلي لتستمر العيادات بالعمل أثناء انقطاع الكهرباء والإنترنت."
+      },
+      "swiftscout": {
+        "title": "SwiftScout",
+        "description": "منصة توظيف تستخدم الذكاء الاصطناعي لتحليل السير الذاتية وإجراء المقابلات وتقييم المرشحين. خدمات مصغرة بلغة Go مع Webhooks و OpenAPI، وخدمات Python تعتمد على Gemini و Whisper."
+      },
+      "musicbox": {
+        "title": "MusicBox",
+        "description": "واجهة برمجية متزامنة بلغة Go لتنزيل وإدارة الموسيقى من Spotify و YouTube، تتعامل مع أكثر من 100 طلب متزامن عبر عمال goroutine، مع تطبيق React Native يخزن قوائم التشغيل للاستماع دون اتصال."
+      },
+      "hr": {
+        "title": "نظام سجلات الموظفين",
+        "description": "نظام موارد بشرية لسطح المكتب لإدارة سجلات الموظفين، مع تخزين المستندات والصلاحيات حسب الدور وسجل التدقيق. طورته خلال فترة التدريب ليحل محل الجداول."
+      },
+      "attendance": {
+        "title": "نظام الحضور بالذكاء الاصطناعي",
+        "description": "تطبيق سطح مكتب يسجل الحضور عبر التعرف على الوجوه، مما يقلل الجهد اليدوي ويحسن الدقة."
+      },
+      "babilog": {
+        "title": "Babilog",
+        "description": "منصة تدوين قابلة للتخصيص لطلاب الجامعة."
+      },
+      "restaurant": {
+        "title": "إدارة المطاعم",
+        "description": "معالجة الطلبات وإدارة المخزون والعملاء لمطعم."
+      }
+    }
+  },
+
+  "skills": {
+    "eyebrow": "03",
+    "title": "المهارات",
+    "subtitle": "الأدوات التي أستخدمها، مرتبة حسب موقعها في النظام.",
+    "groups": {
+      "backend": "الأنظمة الخلفية",
+      "frontend": "الواجهات الأمامية",
+      "data": "قواعد البيانات",
+      "mobile": "الموبايل وسطح المكتب",
+      "devops": "الأدوات و DevOps"
+    }
+  },
+
+  "contact": {
+    "eyebrow": "04",
+    "title": "لنبنِ شيئاً موثوقاً.",
+    "subtitle": "متاح لوظائف الأنظمة الخلفية والتطوير المتكامل، والعمل الحر والتعاون. أسرع طريقة للتواصل معي هي البريد الإلكتروني.",
+    "email_label": "البريد الإلكتروني",
+    "phone_label": "الهاتف",
+    "copy": "نسخ البريد",
+    "copied": "تم النسخ",
+    "write": "أرسل رسالة",
+    "rights": "جميع الحقوق محفوظة."
+  },
+
   "contact_form": {
-    "title": "اتصل بي",
+    "title": "أرسل رسالة",
+    "subtitle": "عادةً أرد خلال يوم أو يومين.",
     "name": "الاسم",
     "email": "البريد الإلكتروني",
-    "message_type": "نوع الرسالة",
-    "job_request": "طلب وظيفة",
+    "message_type": "الموضوع",
+    "job_request": "فرصة عمل",
     "question": "سؤال",
     "collaboration": "تعاون",
     "other": "أخرى",
     "message": "الرسالة",
-    "send": "إرسال",
+    "send": "إرسال الرسالة",
     "close": "إغلاق",
-    "sending": "جارٍ الإرسال...",
-    "success": "تم إرسال الرسالة بنجاح!",
-    "error": "فشل في إرسال الرسالة. يرجى المحاولة مرة أخرى."
-  },
-  "view-skills": "اعرض الكل بالتفاصيل",
-  "Experience_With": "خبرة باستخدام",
-  "technicalSkills": "مهارات",
-  "frontend": "الواجهات الأمامية",
-  "backend": "الأنظمة الخلفية",
-  "database": "قواعد البيانات",
-  "mobileDevelopment": "تطوير تطبيقات الموبايل",
-  "desktopDevelopment": "تطوير تطبيقات سطح المكتب",
-  "devops": "الأدوات و DevOps",
-  "project_1_title": "نظام إدارة المطاعم",
-  "project_1_description": "نظام شامل لإدارة عمليات المطاعم، بما في ذلك معالجة الطلبات وإدارة المخزون وإدارة علاقات العملاء.",
-  "project_1_link": "https://github.com/Mohmmad-ow/resturant_prj",
-  "project_1_technologies": "التقنيات المستخدمة: ejs و Node.js و Express و MongoDB و User Session و Tailwind CSS",
-  "project_2_title": "نظام تسجيل الحضور المدعوم بالذكاء الاصطناعي",
-  "project_2_description": "تطبيق سطح مكتب مدعوم بالذكاء الاصطناعي يقوم بأتمتة عملية تسجيل الحضور باستخدام رؤية الكمبيوتر، مما يقلل من الجهد اليدوي ويحسن الدقة.",
-  "project_2_link": "https://github.com/Mohmmad-ow/FEIR_API",
-  "project_2_technologies": "التقنيات المستخدمة: React و Python و FastAPI و SQLite و Tailwind CSS و OpenCV و deepFace و Material UI و Electron.js",
-  "project_3_title": "Babilog - A University Blogging Platform",
-  "project_3_description": "منصة تدوين للطلاب الجامعيين تتميز بخصائص قابلة للتخصيص وسهلة الاستخدام.",
-  "project_3_link": "https://github.com/Mohmmad-ow/uni_blog",
-  "project_3_technologies": "التقنيات المستخدمة: React و Node.js و Express و mySQL و Tailwind CSS و sequelize و fireBase و JWT و bcrypt",
-  "project_4_title": "نظام إدارة سجلات الموظفين",
-  "project_4_description": "نظام مبتكر لإدارة سجلات الموظفين المستخدم من قبل أقسام الموارد البشرية، يوفر واجهة سهلة الاستخدام وميزات متقدمة لتعزيز الإنتاجية.",
-  "project_4_link": "https://github.com/Mohmmad-ow/backend",
-  "project_4_technologies": "Golang, Ent ORM, MySql, Tailwind CSS, Material UI, React, Wails",
-  "project_5_title": "SwiftScout - منصة توظيف تستخدم الذكاء الاصطناعي والتعلم الآلي",
-  "project_5_description": "منصة ذكية للتوظيف تستخدم الذكاء الاصطناعي والتعلم الآلي لتحميل وتحليل السير الذاتية، وإجراء المقابلات وتقييم المرشحين، مما يوفر تجربة سلسة لكل من أصحاب العمل والباحثين عن عمل.",
-  "project_5_link": "https://github.com/Mohmmad-ow/SwiftScout",
-  "project_5_technologies": "التقنيات المستخدمة: Golang,Ent ORM, Chi (HTTP router), Swagger/OpenAPI, Webhooks, Microservices, Python, FastAPI, Gemini, Whisper AI, Redis, MySql, JWT, bcrypt, Tailwind CSS, Material UI, React",
-
-  "project_6_title": "ClinicManager IQ (قيد التطوير)",
-  "project_6_description": "نظام متعدد المستأجرين يعمل دون اتصال أولاً، يحل محل الجدولة الورقية وسجلات المرضى في العيادات الخاصة في العراق، مع محرك مواعيد قائم على الفجوات الزمنية وكشف التعارض على مستوى قاعدة البيانات، وتطبيق Flutter يتزامن عبر طابور SQLite المحلي لتستمر العيادات بالعمل أثناء انقطاع الكهرباء والإنترنت.",
-  "project_6_link": "https://github.com/Mohmmad-ow",
-  "project_6_technologies": "التقنيات المستخدمة: Go و Ent ORM و PostgreSQL و Flutter و SQLite و Twilio و Docker",
-  "project_7_title": "MusicBox - واجهة Go وتطبيق موبايل",
-  "project_7_description": "واجهة برمجية متزامنة بلغة Go لتنزيل وإدارة الموسيقى من Spotify و YouTube، تتعامل مع أكثر من 100 طلب متزامن عبر عمال goroutine، مع تطبيق React Native يخزن قوائم التشغيل للاستماع دون اتصال.",
-  "project_7_link": "https://github.com/Mohmmad-ow",
-  "project_7_technologies": "التقنيات المستخدمة: Go و Gorilla Mux و React Native",
-
-  "experience_1_title": "مطور برمجيات في Iraq Cell",
-  "experience_1_description": "أعمل على منصة E-Book، وهي منصة للمراسلات الرسمية لصالح جهة حكومية، مبنية باستخدام Laravel و Go و PostgreSQL و MongoDB و Redis. قمت ببناء ebook-auth، وهي خدمة مصادقة مستقلة بلغة Go تصدر رموز JWT بخوارزمية RS256 مع تدوير المفاتيح عبر JWKS والتجديد والإلغاء، ونقلت واجهة Laravel البرمجية لتعتمد عليها كمرجع وحيد لكلمات المرور. كما صممت ونفذت Letter Operations: سجل تدقيق للإضافة فقط تفرضه قاعدة البيانات يغطي 20 نوعاً من عمليات الكتب، مع إمكانية استعادة المحذوفات وعرض السجل بحسب موقع كل مستخدم في الهيكل التنظيمي. ورفعت تغطية اختبارات المصادقة من 3 إلى 26 اختباراً باستخدام محاكاة لخدمة المصادقة على مستوى HTTP، فصارت الاختبارات تعمل بدون خدمات خارجية وفي ثلث الوقت.",
-  "experience_1_date": "آب 2026 - الآن",
-  "experience_2_title": "مطور برمجيات متدرب في قسم تكنولوجيا المعلومات بإدارة مدينة السماوة",
-  "experience_2_description": "بدأت بمهام إدخال بيانات بسيطة، ثم طورت نظام موارد بشرية لسطح المكتب لإدارة سجلات الموظفين حل محل ملفات Excel القديمة، مع تخزين المستندات والتحكم بالصلاحيات حسب الدور ومصادقة JWT وسجل تدقيق كامل وإعداد النسخ الاحتياطي (Go و React و Wails).",
-  "experience_2_date": "تموز 2025 - تشرين الثاني 2025",
-
-  "testimonials": "شهادات العملاء",
-  "testimonial_1_name": "أليس جونسون",
-  "testimonial_1_role": "مديرة منتج في TechCorp",
-  "testimonial_1_description": "كان العمل معك تجربة رائعة. اهتمامك بالتفاصيل والتزامك بتقديم حلول عالية الجودة تجاوز توقعاتنا.",
-
-  "testimonial_2_name": "براين لي",
-  "testimonial_2_role": "المدير التقني في InnovateX",
-  "testimonial_2_description": "خبرتك التقنية ومهاراتك في حل المشكلات كانت أساسية في نجاح مشروعنا. أوصي بك بشدة!",
-
-  "testimonial_3_name": "سارة كيم",
-  "testimonial_3_role": "مصممة رئيسية في Creativa",
-  "testimonial_3_description": "لقد حولت رؤيتنا إلى واقع بأفكارك المبتكرة وتنفيذك السلس. كان من دواعي سروري التعاون معك.",
-  "Contact": "اتصل",
-  "contact_message": "لا تتردد في التواصل معي لأي مشروع أو تعاون يتعلق بخبرتي.",
-  "Email": "ايميل",
-  "Email-Address": "mohammadbaqiro31@gmail.com",
-  "Phone": "رقم هاتف",
-  "Phone_number": "7765865436 | 7822047103"
- 
-
+    "sending": "جارٍ الإرسال…",
+    "success": "تم إرسال الرسالة. شكراً، سأرد عليك قريباً.",
+    "error": "تعذر إرسال الرسالة. حاول مرة أخرى أو راسلني مباشرة.",
+    "name_required": "يرجى إدخال اسمك.",
+    "email_required": "يرجى إدخال بريد إلكتروني صحيح.",
+    "message_required": "يرجى كتابة رسالة."
+  }
 }
-
-
-

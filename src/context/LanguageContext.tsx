@@ -1,40 +1,39 @@
-import React, { createContext, useState, useEffect, type ReactNode } from 'react';
+import { createContext, useState, type ReactNode } from 'react';
 import i18n from '../i18n';
 
+export type Language = 'en' | 'ar';
+
 interface LanguageContextProps {
-    language: string;
-    toggleLanguage: () => void;
+  language: Language;
+  toggleLanguage: () => void;
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const LanguageContext = createContext<LanguageContextProps | undefined>(undefined);
 
-interface LanguageProviderProps {
-    children: ReactNode;
-}
+const apply = (lang: Language) => {
+  i18n.changeLanguage(lang);
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.documentElement.lang = lang;
+};
 
-export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) => {
-    const [language, setLanguage] = useState<string>('en');
+export const LanguageProvider = ({ children }: { children: ReactNode }) => {
+  const [language, setLanguage] = useState<Language>(() => {
+    const saved: Language = localStorage.getItem('language') === 'ar' ? 'ar' : 'en';
+    apply(saved);
+    return saved;
+  });
 
-    useEffect(() => {
-        const savedLanguage = localStorage.getItem('language') || 'en';
-        setLanguage(savedLanguage);
-        i18n.changeLanguage(savedLanguage);
-        document.documentElement.dir = savedLanguage === 'ar' ? 'rtl' : 'ltr';
-        document.documentElement.lang = savedLanguage;
-    }, []);
+  const toggleLanguage = () => {
+    const next: Language = language === 'en' ? 'ar' : 'en';
+    setLanguage(next);
+    localStorage.setItem('language', next);
+    apply(next);
+  };
 
-    const toggleLanguage = () => {
-        const newLanguage = language === 'en' ? 'ar' : 'en';
-        setLanguage(newLanguage);
-        localStorage.setItem('language', newLanguage);
-        i18n.changeLanguage(newLanguage);
-        document.documentElement.dir = newLanguage === 'ar' ? 'rtl' : 'ltr';
-        document.documentElement.lang = newLanguage;
-    };
-
-    return (
-        <LanguageContext.Provider value={{ language, toggleLanguage }}>
-            {children}
-        </LanguageContext.Provider>
-    );
+  return (
+    <LanguageContext.Provider value={{ language, toggleLanguage }}>
+      {children}
+    </LanguageContext.Provider>
+  );
 };
