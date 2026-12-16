@@ -18,3 +18,8 @@ npm run lint
 - **Links, tags, icons, featured projects, skills**: `src/data/content.ts`
 - **Theme tokens** (accent colour, surfaces, fonts): `src/index.css`
 - **CV**: `src/assets/CV/resume.pdf`
+
+## Deployment
+
+Pushes to `master` are built and published to GitHub Pages by
+`.github/workflows/deploy-pages.yml`, at https://mohmmad-ow.github.io/portfolio/.
